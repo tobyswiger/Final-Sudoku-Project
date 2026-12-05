@@ -44,12 +44,13 @@ def main():
 
     state = menu
     board = None
+    running = True
 
-    while True:
+    while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
-                sys.exit()
+                running = False
 
             if state == menu and event.type == pygame.MOUSEBUTTONDOWN:
                 for difficulty, rect in menu_buttons.items():
